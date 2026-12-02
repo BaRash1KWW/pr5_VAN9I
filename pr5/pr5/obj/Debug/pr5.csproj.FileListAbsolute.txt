@@ -1,0 +1,15 @@
+G:\pr5\pr5\pr5\bin\Debug\pr5.exe.config
+G:\pr5\pr5\pr5\bin\Debug\pr5.exe
+G:\pr5\pr5\pr5\bin\Debug\pr5.pdb
+G:\pr5\pr5\pr5\bin\Debug\EntityFramework.dll
+G:\pr5\pr5\pr5\bin\Debug\PasswordHasherLibrary.exe
+G:\pr5\pr5\pr5\bin\Debug\PasswordHasherLibrary.pdb
+G:\pr5\pr5\pr5\bin\Debug\PasswordHasherLibrary.exe.config
+G:\pr5\pr5\pr5\bin\Debug\EntityFramework.xml
+G:\pr5\pr5\pr5\bin\Debug\ru\EntityFramework.resources.dll
+G:\pr5\pr5\pr5\obj\Debug\pr5.csproj.AssemblyReference.cache
+G:\pr5\pr5\pr5\obj\Debug\pr5.csproj.CoreCompileInputs.cache
+G:\pr5\pr5\pr5\obj\Debug\pr5.csproj.Up2Date
+G:\pr5\pr5\pr5\obj\Debug\pr5.exe
+G:\pr5\pr5\pr5\obj\Debug\pr5.pdb
+G:\pr5\pr5\pr5\obj\Debug\pr5.exe.config

@@ -1,0 +1,339 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Bakery_bd1Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Employees">
+    <Key>
+      <PropertyRef Name="EmployeeId" />
+    </Key>
+    <Property Name="EmployeeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FullName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Position" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="ProductionBatches" Relationship="Self.FK__Productio__Baker__3E52440B" FromRole="Employees" ToRole="ProductionBatches" />
+    <NavigationProperty Name="Users" Relationship="Self.FK__Users__EmployeeI__300424B4" FromRole="Employees" ToRole="Users" />
+  </EntityType>
+  <EntityType Name="OrderItems">
+    <Key>
+      <PropertyRef Name="OrderItemID" />
+    </Key>
+    <Property Name="OrderItemID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="OrderID" Type="Int32" Nullable="false" />
+    <Property Name="ProductID" Type="Int32" Nullable="false" />
+    <Property Name="Quantity" Type="Decimal" Precision="12" Scale="3" Nullable="false" />
+    <NavigationProperty Name="Orders" Relationship="Self.FK__OrderItem__Order__398D8EEE" FromRole="OrderItems" ToRole="Orders" />
+    <NavigationProperty Name="Products" Relationship="Self.FK__OrderItem__Produ__3A81B327" FromRole="OrderItems" ToRole="Products" />
+  </EntityType>
+  <EntityType Name="Orders">
+    <Key>
+      <PropertyRef Name="OrderID" />
+    </Key>
+    <Property Name="OrderID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TradePointID" Type="Int32" Nullable="false" />
+    <Property Name="CustomerName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="OrderDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Status" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="OrderItems" Relationship="Self.FK__OrderItem__Order__398D8EEE" FromRole="Orders" ToRole="OrderItems" />
+    <NavigationProperty Name="TradePoints" Relationship="Self.FK__Orders__TradePoi__36B12243" FromRole="Orders" ToRole="TradePoints" />
+  </EntityType>
+  <EntityType Name="ProductionBatches">
+    <Key>
+      <PropertyRef Name="BatchID" />
+    </Key>
+    <Property Name="BatchID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ProductID" Type="Int32" Nullable="false" />
+    <Property Name="BakerID" Type="Int32" Nullable="false" />
+    <Property Name="BatchDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="Shift" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Quantity" Type="Decimal" Precision="12" Scale="3" Nullable="false" />
+    <NavigationProperty Name="Employees" Relationship="Self.FK__Productio__Baker__3E52440B" FromRole="ProductionBatches" ToRole="Employees" />
+    <NavigationProperty Name="Products" Relationship="Self.FK__Productio__Produ__3D5E1FD2" FromRole="ProductionBatches" ToRole="Products" />
+  </EntityType>
+  <EntityType Name="Products">
+    <Key>
+      <PropertyRef Name="ProductID" />
+    </Key>
+    <Property Name="ProductID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Unit" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Price" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+    <NavigationProperty Name="OrderItems" Relationship="Self.FK__OrderItem__Produ__3A81B327" FromRole="Products" ToRole="OrderItems" />
+    <NavigationProperty Name="ProductionBatches" Relationship="Self.FK__Productio__Produ__3D5E1FD2" FromRole="Products" ToRole="ProductionBatches" />
+    <NavigationProperty Name="Recipes" Relationship="Self.FK__Recipes__Product__32E0915F" FromRole="Products" ToRole="Recipes" />
+  </EntityType>
+  <EntityType Name="RawMaterials">
+    <Key>
+      <PropertyRef Name="MaterialID" />
+    </Key>
+    <Property Name="MaterialID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Unit" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="MinStock" Type="Decimal" Precision="12" Scale="3" Nullable="false" />
+    <NavigationProperty Name="Recipes" Relationship="Self.FK__Recipes__Materia__33D4B598" FromRole="RawMaterials" ToRole="Recipes" />
+    <NavigationProperty Name="SupplyItems" Relationship="Self.FK__SupplyIte__Mater__44FF419A" FromRole="RawMaterials" ToRole="SupplyItems" />
+  </EntityType>
+  <EntityType Name="Recipes">
+    <Key>
+      <PropertyRef Name="RecipeID" />
+    </Key>
+    <Property Name="RecipeID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ProductID" Type="Int32" Nullable="false" />
+    <Property Name="MaterialID" Type="Int32" Nullable="false" />
+    <Property Name="Amount" Type="Decimal" Precision="12" Scale="3" Nullable="false" />
+    <NavigationProperty Name="Products" Relationship="Self.FK__Recipes__Product__32E0915F" FromRole="Recipes" ToRole="Products" />
+    <NavigationProperty Name="RawMaterials" Relationship="Self.FK__Recipes__Materia__33D4B598" FromRole="Recipes" ToRole="RawMaterials" />
+  </EntityType>
+  <EntityType Name="Suppliers">
+    <Key>
+      <PropertyRef Name="SupplierID" />
+    </Key>
+    <Property Name="SupplierID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="INN" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Phone" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Supplies" Relationship="Self.FK__Supplies__Suppli__412EB0B6" FromRole="Suppliers" ToRole="Supplies" />
+  </EntityType>
+  <EntityType Name="Supplies">
+    <Key>
+      <PropertyRef Name="SupplyID" />
+    </Key>
+    <Property Name="SupplyID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SupplierID" Type="Int32" Nullable="false" />
+    <Property Name="SupplyDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="InvoiceNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Suppliers" Relationship="Self.FK__Supplies__Suppli__412EB0B6" FromRole="Supplies" ToRole="Suppliers" />
+    <NavigationProperty Name="SupplyItems" Relationship="Self.FK__SupplyIte__Suppl__440B1D61" FromRole="Supplies" ToRole="SupplyItems" />
+  </EntityType>
+  <EntityType Name="SupplyItems">
+    <Key>
+      <PropertyRef Name="SupplyItemID" />
+    </Key>
+    <Property Name="SupplyItemID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SupplyID" Type="Int32" Nullable="false" />
+    <Property Name="MaterialID" Type="Int32" Nullable="false" />
+    <Property Name="Quantity" Type="Decimal" Precision="12" Scale="3" Nullable="false" />
+    <Property Name="Price" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+    <NavigationProperty Name="RawMaterials" Relationship="Self.FK__SupplyIte__Mater__44FF419A" FromRole="SupplyItems" ToRole="RawMaterials" />
+    <NavigationProperty Name="Supplies" Relationship="Self.FK__SupplyIte__Suppl__440B1D61" FromRole="SupplyItems" ToRole="Supplies" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="principal_id" Type="Int32" Nullable="false" />
+    <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="version" Type="Int32" />
+    <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+  </EntityType>
+  <EntityType Name="TradePoints">
+    <Key>
+      <PropertyRef Name="TradePointID" />
+    </Key>
+    <Property Name="TradePointID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Address" Type="String" MaxLength="300" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="ContractNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Orders" Relationship="Self.FK__Orders__TradePoi__36B12243" FromRole="TradePoints" ToRole="Orders" />
+  </EntityType>
+  <EntityType Name="Users">
+    <Key>
+      <PropertyRef Name="UserId" />
+    </Key>
+    <Property Name="UserId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="EmployeeId" Type="Int32" Nullable="false" />
+    <Property Name="Login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="PasswordHash" Type="String" MaxLength="64" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Role" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+    <NavigationProperty Name="Employees" Relationship="Self.FK__Users__EmployeeI__300424B4" FromRole="Users" ToRole="Employees" />
+  </EntityType>
+  <Association Name="FK__Productio__Baker__3E52440B">
+    <End Role="Employees" Type="Self.Employees" Multiplicity="1" />
+    <End Role="ProductionBatches" Type="Self.ProductionBatches" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Employees">
+        <PropertyRef Name="EmployeeId" />
+      </Principal>
+      <Dependent Role="ProductionBatches">
+        <PropertyRef Name="BakerID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Users__EmployeeI__300424B4">
+    <End Role="Employees" Type="Self.Employees" Multiplicity="1" />
+    <End Role="Users" Type="Self.Users" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Employees">
+        <PropertyRef Name="EmployeeId" />
+      </Principal>
+      <Dependent Role="Users">
+        <PropertyRef Name="EmployeeId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__OrderItem__Order__398D8EEE">
+    <End Role="Orders" Type="Self.Orders" Multiplicity="1" />
+    <End Role="OrderItems" Type="Self.OrderItems" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Orders">
+        <PropertyRef Name="OrderID" />
+      </Principal>
+      <Dependent Role="OrderItems">
+        <PropertyRef Name="OrderID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__OrderItem__Produ__3A81B327">
+    <End Role="Products" Type="Self.Products" Multiplicity="1" />
+    <End Role="OrderItems" Type="Self.OrderItems" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Products">
+        <PropertyRef Name="ProductID" />
+      </Principal>
+      <Dependent Role="OrderItems">
+        <PropertyRef Name="ProductID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Orders__TradePoi__36B12243">
+    <End Role="TradePoints" Type="Self.TradePoints" Multiplicity="1" />
+    <End Role="Orders" Type="Self.Orders" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TradePoints">
+        <PropertyRef Name="TradePointID" />
+      </Principal>
+      <Dependent Role="Orders">
+        <PropertyRef Name="TradePointID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Productio__Produ__3D5E1FD2">
+    <End Role="Products" Type="Self.Products" Multiplicity="1" />
+    <End Role="ProductionBatches" Type="Self.ProductionBatches" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Products">
+        <PropertyRef Name="ProductID" />
+      </Principal>
+      <Dependent Role="ProductionBatches">
+        <PropertyRef Name="ProductID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Recipes__Product__32E0915F">
+    <End Role="Products" Type="Self.Products" Multiplicity="1" />
+    <End Role="Recipes" Type="Self.Recipes" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Products">
+        <PropertyRef Name="ProductID" />
+      </Principal>
+      <Dependent Role="Recipes">
+        <PropertyRef Name="ProductID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Recipes__Materia__33D4B598">
+    <End Role="RawMaterials" Type="Self.RawMaterials" Multiplicity="1" />
+    <End Role="Recipes" Type="Self.Recipes" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="RawMaterials">
+        <PropertyRef Name="MaterialID" />
+      </Principal>
+      <Dependent Role="Recipes">
+        <PropertyRef Name="MaterialID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SupplyIte__Mater__44FF419A">
+    <End Role="RawMaterials" Type="Self.RawMaterials" Multiplicity="1" />
+    <End Role="SupplyItems" Type="Self.SupplyItems" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="RawMaterials">
+        <PropertyRef Name="MaterialID" />
+      </Principal>
+      <Dependent Role="SupplyItems">
+        <PropertyRef Name="MaterialID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Supplies__Suppli__412EB0B6">
+    <End Role="Suppliers" Type="Self.Suppliers" Multiplicity="1" />
+    <End Role="Supplies" Type="Self.Supplies" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Suppliers">
+        <PropertyRef Name="SupplierID" />
+      </Principal>
+      <Dependent Role="Supplies">
+        <PropertyRef Name="SupplierID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SupplyIte__Suppl__440B1D61">
+    <End Role="Supplies" Type="Self.Supplies" Multiplicity="1" />
+    <End Role="SupplyItems" Type="Self.SupplyItems" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Supplies">
+        <PropertyRef Name="SupplyID" />
+      </Principal>
+      <Dependent Role="SupplyItems">
+        <PropertyRef Name="SupplyID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Bakery_bd1Entities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Employees" EntityType="Self.Employees" />
+    <EntitySet Name="OrderItems" EntityType="Self.OrderItems" />
+    <EntitySet Name="Orders" EntityType="Self.Orders" />
+    <EntitySet Name="ProductionBatches" EntityType="Self.ProductionBatches" />
+    <EntitySet Name="Products" EntityType="Self.Products" />
+    <EntitySet Name="RawMaterials" EntityType="Self.RawMaterials" />
+    <EntitySet Name="Recipes" EntityType="Self.Recipes" />
+    <EntitySet Name="Suppliers" EntityType="Self.Suppliers" />
+    <EntitySet Name="Supplies" EntityType="Self.Supplies" />
+    <EntitySet Name="SupplyItems" EntityType="Self.SupplyItems" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+    <EntitySet Name="TradePoints" EntityType="Self.TradePoints" />
+    <EntitySet Name="Users" EntityType="Self.Users" />
+    <AssociationSet Name="FK__Productio__Baker__3E52440B" Association="Self.FK__Productio__Baker__3E52440B">
+      <End Role="Employees" EntitySet="Employees" />
+      <End Role="ProductionBatches" EntitySet="ProductionBatches" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Users__EmployeeI__300424B4" Association="Self.FK__Users__EmployeeI__300424B4">
+      <End Role="Employees" EntitySet="Employees" />
+      <End Role="Users" EntitySet="Users" />
+    </AssociationSet>
+    <AssociationSet Name="FK__OrderItem__Order__398D8EEE" Association="Self.FK__OrderItem__Order__398D8EEE">
+      <End Role="Orders" EntitySet="Orders" />
+      <End Role="OrderItems" EntitySet="OrderItems" />
+    </AssociationSet>
+    <AssociationSet Name="FK__OrderItem__Produ__3A81B327" Association="Self.FK__OrderItem__Produ__3A81B327">
+      <End Role="Products" EntitySet="Products" />
+      <End Role="OrderItems" EntitySet="OrderItems" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Orders__TradePoi__36B12243" Association="Self.FK__Orders__TradePoi__36B12243">
+      <End Role="TradePoints" EntitySet="TradePoints" />
+      <End Role="Orders" EntitySet="Orders" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Productio__Produ__3D5E1FD2" Association="Self.FK__Productio__Produ__3D5E1FD2">
+      <End Role="Products" EntitySet="Products" />
+      <End Role="ProductionBatches" EntitySet="ProductionBatches" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Recipes__Product__32E0915F" Association="Self.FK__Recipes__Product__32E0915F">
+      <End Role="Products" EntitySet="Products" />
+      <End Role="Recipes" EntitySet="Recipes" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Recipes__Materia__33D4B598" Association="Self.FK__Recipes__Materia__33D4B598">
+      <End Role="RawMaterials" EntitySet="RawMaterials" />
+      <End Role="Recipes" EntitySet="Recipes" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SupplyIte__Mater__44FF419A" Association="Self.FK__SupplyIte__Mater__44FF419A">
+      <End Role="RawMaterials" EntitySet="RawMaterials" />
+      <End Role="SupplyItems" EntitySet="SupplyItems" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Supplies__Suppli__412EB0B6" Association="Self.FK__Supplies__Suppli__412EB0B6">
+      <End Role="Suppliers" EntitySet="Suppliers" />
+      <End Role="Supplies" EntitySet="Supplies" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SupplyIte__Suppl__440B1D61" Association="Self.FK__SupplyIte__Suppl__440B1D61">
+      <End Role="Supplies" EntitySet="Supplies" />
+      <End Role="SupplyItems" EntitySet="SupplyItems" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

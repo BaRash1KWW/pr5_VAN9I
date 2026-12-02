@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="2f456b97d3ee40c3b597560d79998e15" Name="Diagram1">
+        <EntityTypeShape EntityType="Bakery_bd1Model.Employees" Width="1.5" PointX="3.75" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="Bakery_bd1Model.OrderItems" Width="1.5" PointX="3" PointY="6.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Bakery_bd1Model.Orders" Width="1.5" PointX="0.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Bakery_bd1Model.ProductionBatches" Width="1.5" PointX="6" PointY="6.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Bakery_bd1Model.Products" Width="1.5" PointX="0.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Bakery_bd1Model.RawMaterials" Width="1.5" PointX="0.75" PointY="2.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Bakery_bd1Model.Recipes" Width="1.5" PointX="3" PointY="3.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Bakery_bd1Model.Suppliers" Width="1.5" PointX="1.5" PointY="20.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Bakery_bd1Model.Supplies" Width="1.5" PointX="0.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Bakery_bd1Model.SupplyItems" Width="1.5" PointX="3" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Bakery_bd1Model.sysdiagrams" Width="1.5" PointX="5.75" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Bakery_bd1Model.TradePoints" Width="1.5" PointX="1.5" PointY="14" IsExpanded="true" />
+        <EntityTypeShape EntityType="Bakery_bd1Model.Users" Width="1.5" PointX="6" PointY="10.75" IsExpanded="true" />
+        <AssociationConnector Association="Bakery_bd1Model.FK__Productio__Baker__3E52440B" ManuallyRouted="false" />
+        <AssociationConnector Association="Bakery_bd1Model.FK__Users__EmployeeI__300424B4" ManuallyRouted="false" />
+        <AssociationConnector Association="Bakery_bd1Model.FK__OrderItem__Order__398D8EEE" ManuallyRouted="false" />
+        <AssociationConnector Association="Bakery_bd1Model.FK__OrderItem__Produ__3A81B327" ManuallyRouted="false" />
+        <AssociationConnector Association="Bakery_bd1Model.FK__Orders__TradePoi__36B12243" ManuallyRouted="false" />
+        <AssociationConnector Association="Bakery_bd1Model.FK__Productio__Produ__3D5E1FD2" ManuallyRouted="false" />
+        <AssociationConnector Association="Bakery_bd1Model.FK__Recipes__Product__32E0915F" ManuallyRouted="false" />
+        <AssociationConnector Association="Bakery_bd1Model.FK__Recipes__Materia__33D4B598" ManuallyRouted="false" />
+        <AssociationConnector Association="Bakery_bd1Model.FK__SupplyIte__Mater__44FF419A" ManuallyRouted="false" />
+        <AssociationConnector Association="Bakery_bd1Model.FK__Supplies__Suppli__412EB0B6" ManuallyRouted="false" />
+        <AssociationConnector Association="Bakery_bd1Model.FK__SupplyIte__Suppl__440B1D61" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
